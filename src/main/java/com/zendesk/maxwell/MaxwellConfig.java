@@ -434,6 +434,11 @@ public class MaxwellConfig extends AbstractConfig {
 	public boolean enableHttpConfig;
 
 	/**
+	 * enables the /heal HTTP endpoint for maxwell-heal recovery operations
+	 */
+	public boolean heal;
+
+	/**
 	 * String that uniquely identifies this instance of maxwell
 	 */
 	public String clientID;
@@ -833,6 +838,8 @@ public class MaxwellConfig extends AbstractConfig {
 				.withOptionalArg().ofType(Boolean.class);
 		parser.accepts( "gtid_mode", "enable gtid mode" )
 				.withOptionalArg().ofType(Boolean.class);
+		parser.accepts( "heal", "enable the /heal HTTP endpoint for recovery operations" )
+				.withOptionalArg().ofType(Boolean.class);
 		parser.accepts( "ignore_producer_error",
 				"Maxwell will be terminated on kafka/kinesis errors when false. Otherwise, those producer errors are only logged. Default to true" )
 				.withOptionalArg().ofType(Boolean.class);
@@ -1211,6 +1218,7 @@ public class MaxwellConfig extends AbstractConfig {
 		this.diagnosticConfig.timeout = fetchLongOption("http_diagnostic_timeout", options, properties, 10000L);
 
 		this.enableHttpConfig = fetchBooleanOption("http_config", options, properties, false);
+		this.heal = fetchBooleanOption("heal", options, properties, false);
 
 		this.filterList          = fetchStringOption("filter", options, properties, null);
 		this.ignoreMissingSchema          =  fetchBooleanOption("ignore_missing_schema", options, properties, false);
