@@ -122,6 +122,11 @@ class MaxwellHTTPServerWorker implements StoppableTask, Runnable {
 			indexList.addLink("/config", "POST endpoing to update maxwell config.");
 		}
 
+		if (this.context.getConfig().heal) {
+			handler.addServlet(new ServletHolder(new HealServlet(this.context)), "/heal");
+			indexList.addLink("/heal", "maxwell-heal recovery endpoints");
+		}
+
 		if (diagnosticContext != null) {
 			handler.addServlet(new ServletHolder(new DiagnosticHealthCheck(diagnosticContext)), "/diagnostic");
 			indexList.addLink("/diagnostic", "deeper diagnostic health checks");
